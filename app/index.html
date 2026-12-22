@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bubbles</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--p:#f4efe6;--i:#1d1a16;--m:#7a7166;--a:#e2512b;--sea:#0e7c9a;--sea2:#5fd0d8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--p);color:var(--i);font:15px/1.5 Georgia,serif;padding:40px 6vw 80px;overflow-x:hidden}
+h1{font-size:44px;font-weight:400;margin:0}h1 em{color:var(--sea)}.d{color:var(--m)}
+kbd{border:1.5px solid var(--i);border-radius:5px;padding:1px 7px;font:13px ui-monospace,monospace;background:#fff}
+.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px;max-width:900px}
+.card{background:#fffaf2;border:1.5px solid var(--i);padding:16px}.card button{background:var(--a);color:#fff;border:0;padding:8px 14px;font:600 12px ui-monospace,monospace;cursor:pointer;margin-top:6px}
+#icon{position:fixed;right:24px;top:24px;width:72px;height:72px;border-radius:22px;cursor:pointer;z-index:20;box-shadow:0 6px 18px #0e7c9a55;background:linear-gradient(180deg,#9be7ec,var(--sea) 70%,#08506a);overflow:hidden;transition:transform .2s}
+#icon:hover{transform:scale(1.07) rotate(-4deg)}
+#icon .face{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 30px ui-monospace,monospace;text-shadow:0 2px 0 #08506a}
+#icon i{position:absolute;bottom:-10px;border-radius:50%;border:2px solid #ffffffaa;animation:rise 3s linear infinite}
+@keyframes rise{to{transform:translateY(-95px);opacity:0}}
+#panel{position:fixed;right:24px;top:108px;width:min(340px,90vw);background:#fffaf2;border:1.5px solid var(--i);border-radius:18px;box-shadow:0 10px 30px #0003;z-index:20;display:none;overflow:hidden}
+#panel.on{display:block}#ph{background:linear-gradient(90deg,var(--sea),var(--sea2));color:#fff;padding:10px 14px;font:600 13px ui-monospace,monospace;display:flex;justify-content:space-between}
+#log{max-height:260px;overflow:auto;padding:12px}.m{margin-bottom:8px;padding:7px 11px;border-radius:12px;white-space:pre-wrap}.u{background:var(--i);color:var(--p);margin-left:30px}.b{background:#e4f6f7}
+#pf{display:flex;gap:6px;padding:10px;border-top:1.5px solid var(--i)}#pf input{flex:1;padding:8px;border:1.5px solid var(--i);font:inherit}#pf button{border:1.5px solid var(--i);background:#fff;cursor:pointer;padding:0 10px}
+#pf button.rec{background:var(--a);color:#fff}
+#ring{position:absolute;border:4px solid var(--a);border-radius:14px;pointer-events:none;z-index:15;display:none;box-shadow:0 0 0 6px #e2512b33;animation:pop .5s}
+#arrow{position:absolute;font-size:34px;pointer-events:none;z-index:15;display:none}
+@keyframes pop{from{transform:scale(1.4);opacity:0}}
+#ink{position:fixed;inset:0;pointer-events:none;z-index:14}
+</style></head><body>
+<h1>Meet <em>Bubbles</em></h1>
+<p class="d">A little sea buddy. Press <kbd>⌃ Control</kbd> + <kbd>⌥ Option</kbd> or tap the icon, then talk or type.</p>
+<div class="desk">
+<div class="card" id="c-mail"><b>Mail</b><p class="d">3 unread messages</p><button>Open inbox</button></div>
+<div class="card" id="c-notes"><b>Notes</b><p class="d">Shopping list, ideas</p><button>New note</button></div>
+<div class="card" id="c-music"><b>Music</b><p class="d">Nothing playing</p><button>Play</button></div>
+<div class="card" id="c-settings"><b>Settings</b><p class="d">Wi-Fi, sound, display</p><button>Open settings</button></div>
+</div>
+<p class="d" style="margin-top:22px">Try: "where is music?" · "draw a heart" · "what time is it" · "clear" · "tell me a joke"</p>
+<div id="icon" title="Bubbles"><i style="left:12px;width:8px;height:8px"></i><i style="left:40px;width:12px;height:12px;animation-delay:1.2s"></i><i style="left:26px;width:6px;height:6px;animation-delay:2s"></i><div class="face">c:</div></div>
+<div id="panel"><div id="ph"><span>bubbles</span><span style="cursor:pointer" onclick="tog()">×</span></div><div id="log"></div><form id="pf"><input id="q" placeholder="Ask Bubbles..."><button type="button" id="mic">🎤</button></form></div>
+<div id="ring"></div><div id="arrow">👉</div><canvas id="ink"></canvas>
+<script>
+const $=id=>document.getElementById(id),panel=$('panel');
+function tog(){panel.classList.toggle('on');if(panel.classList.contains('on'))$('q').focus()}
+$('icon').onclick=tog;
+addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&(e.key=='Control'||e.key=='Alt')){tog()}});
+const say=(c,t)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').append(d);$('log').scrollTop=1e9;if(c=='b'&&'speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}};
+function point(el){const r=el.getBoundingClientRect(),ring=$('ring'),ar=$('arrow');Object.assign(ring.style,{display:'block',left:r.left+scrollX-8+'px',top:r.top+scrollY-8+'px',width:r.width+16+'px',height:r.height+16+'px'});ring.style.animation='none';ring.offsetHeight;ring.style.animation='';Object.assign(ar.style,{display:'block',left:r.left+scrollX-48+'px',top:r.top+scrollY+r.height/2-22+'px'});el.scrollIntoView({behavior:'smooth',block:'center'})}
+const cv=$('ink'),cx=cv.getContext('2d');const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();onresize=fit;
+function heart(){fit();cx.strokeStyle='#e2512b';cx.lineWidth=5;cx.lineCap='round';const cxm=innerWidth/2,cy=innerHeight/2;let t=0;cx.beginPath();const s=()=>{const x=16*Math.sin(t)**3,y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);const px=cxm+x*9,py=cy-y*9;t?cx.lineTo(px,py):cx.moveTo(px,py);cx.stroke();t+=.06;if(t<6.35)requestAnimationFrame(s)};s()}
+function clear(){cx.clearRect(0,0,cv.width,cv.height);$('ring').style.display=$('arrow').style.display='none'}
+const jokes=['Why do fish live in salt water? Because pepper makes them sneeze.','What did the ocean say to the beach? Nothing, it just waved.','Why are fish so smart? They live in schools.'];
+function brain(q){const l=q.toLowerCase();
+ for(const k of['mail','notes','music','settings'])if(l.includes(k)||(k=='mail'&&/inbox|email/.test(l))){point($('c-'+k));return'Right here! I circled '+k+' for you.'}
+ if(/heart|draw/.test(l)){heart();return'Drawing a heart for you c:'}
+ if(/clear|erase|stop/.test(l)){clear();return'All clean.'}
+ if(/time|date/.test(l))return'It is '+new Date().toLocaleString()+'.';
+ if(/joke|funny/.test(l))return jokes[Math.random()*jokes.length|0];
+ if(/who are you|your name/.test(l))return'I am Bubbles, a little sea buddy.';
+ if(/hi|hello|hey/.test(l))return'Hiii c: Ask me where something is and I will point at it.';
+ return'I only know a few tricks. Try "where is mail?" or "draw a heart".';}
+$('pf').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;$('q').value='';say('u',v);setTimeout(()=>say('b',brain(v)),300)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{if(!SR){say('b','Voice is not supported here, so please type.');return}const r=new SR();r.lang='en-US';$('mic').classList.add('rec');r.onresult=e=>{$('q').value=e.results[0][0].transcript;$('pf').requestSubmit()};r.onerror=()=>say('b','I could not hear you. Please type instead.');r.onend=()=>$('mic').classList.remove('rec');r.start()};
+say('b','Hi, I am Bubbles c: Ask me where something is!');
+</script></body></html>
