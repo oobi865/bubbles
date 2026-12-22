@@ -24,9 +24,9 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: false
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: Bubbles 1.1.0
-          body: "Bubbles 1.1.0 adds morning suggestions (Do it / Adjust / Nah), next-step suggestions after every answer, drawings that stay put when you scroll, drawing replay, remembered answer style, dictation in 18 languages, voice picker, app in English, Arabic, Spanish and French, captions when you close the chat, and a calmer dotted look. Mac: Bubbles-1.1.0-mac.dmg. Windows: Bubbles-1.1.0-Setup.exe."
+          tag_name: v1.2.0
+          name: Bubbles 1.2.0
+          body: "Bubbles 1.2.0 adds Bubbles' Bowl: a fishbowl that lives at the top of your screen like a notch. Pick from 12 fish breeds, name each fish, add up to 6 fish, and feed them. Mac: Bubbles-1.2.0-mac.dmg. Windows: Bubbles-1.2.0-Setup.exe."
           files: |
             dist/*.dmg
             dist/*.exe
