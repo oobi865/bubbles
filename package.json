@@ -16,7 +16,11 @@
     "appId": "com.bubbles.buddy",
     "productName": "Bubbles",
     "files": ["main.js", "app/**"],
-    "mac": { "target": "dmg", "category": "public.app-category.productivity" },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "artifactName": "Bubbles-1.0.0-mac.dmg"
+    },
     "dmg": {
       "window": { "width": 660, "height": 400 },
       "contents": [
@@ -24,7 +28,10 @@
         { "x": 480, "y": 210, "type": "link", "path": "/Applications" }
       ]
     },
-    "win": { "target": "nsis" },
+    "win": {
+      "target": "nsis",
+      "artifactName": "Bubbles-1.0.0-Setup.exe"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
