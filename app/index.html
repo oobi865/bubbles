@@ -1,60 +1,124 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Bubbles</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--p:#f4efe6;--i:#1d1a16;--m:#7a7166;--a:#e2512b;--sea:#0e7c9a;--sea2:#5fd0d8}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--p);color:var(--i);font:15px/1.5 Georgia,serif;padding:40px 6vw 80px;overflow-x:hidden}
-h1{font-size:44px;font-weight:400;margin:0}h1 em{color:var(--sea)}.d{color:var(--m)}
-kbd{border:1.5px solid var(--i);border-radius:5px;padding:1px 7px;font:13px ui-monospace,monospace;background:#fff}
+:root{--p:#f4f7f9;--i:#1b2b3a;--m:#5a6b7a;--a:#e2512b;--sea:#0e7c9a;--sea2:#5fd0d8}
+*{box-sizing:border-box}body{margin:0;min-height:160vh;color:var(--i);font:15px/1.5 "Lucida Grande",Geneva,Verdana,sans-serif;padding:40px 6vw 120px;overflow-x:hidden;
+background:var(--p) radial-gradient(#c9d6df 1px,transparent 1.2px) 0 0/18px 18px}
+h1{font-size:40px;font-weight:400;margin:0}h1 em{color:var(--sea)}.d{color:var(--m)}
+kbd{border:1px solid #9aa4ad;border-radius:5px;padding:1px 7px;font:12px ui-monospace,monospace;background:#fff}
 .desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px;max-width:900px}
-.card{background:#fffaf2;border:1.5px solid var(--i);padding:16px}.card button{background:var(--a);color:#fff;border:0;padding:8px 14px;font:600 12px ui-monospace,monospace;cursor:pointer;margin-top:6px}
-#icon{position:fixed;right:24px;top:24px;width:72px;height:72px;border-radius:22px;cursor:pointer;z-index:20;box-shadow:0 6px 18px #0e7c9a55;background:linear-gradient(180deg,#9be7ec,var(--sea) 70%,#08506a);overflow:hidden;transition:transform .2s}
-#icon:hover{transform:scale(1.07) rotate(-4deg)}
-#icon .face{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 30px ui-monospace,monospace;text-shadow:0 2px 0 #08506a}
-#icon i{position:absolute;bottom:-10px;border-radius:50%;border:2px solid #ffffffaa;animation:rise 3s linear infinite}
-@keyframes rise{to{transform:translateY(-95px);opacity:0}}
-#panel{position:fixed;right:24px;top:108px;width:min(340px,90vw);background:#fffaf2;border:1.5px solid var(--i);border-radius:18px;box-shadow:0 10px 30px #0003;z-index:20;display:none;overflow:hidden}
-#panel.on{display:block}#ph{background:linear-gradient(90deg,var(--sea),var(--sea2));color:#fff;padding:10px 14px;font:600 13px ui-monospace,monospace;display:flex;justify-content:space-between}
-#log{max-height:260px;overflow:auto;padding:12px}.m{margin-bottom:8px;padding:7px 11px;border-radius:12px;white-space:pre-wrap}.u{background:var(--i);color:var(--p);margin-left:30px}.b{background:#e4f6f7}
-#pf{display:flex;gap:6px;padding:10px;border-top:1.5px solid var(--i)}#pf input{flex:1;padding:8px;border:1.5px solid var(--i);font:inherit}#pf button{border:1.5px solid var(--i);background:#fff;cursor:pointer;padding:0 10px}
-#pf button.rec{background:var(--a);color:#fff}
+.card{background:#fff;border:1px solid #d3dce3;border-radius:10px;padding:16px}.card button{background:var(--sea);color:#fff;border:0;border-radius:20px;padding:7px 14px;font:600 12px inherit;cursor:pointer;margin-top:6px}
+#icon{position:fixed;right:24px;top:24px;width:68px;height:68px;border-radius:22px;cursor:pointer;z-index:30;box-shadow:0 6px 18px #0e7c9a55;background:linear-gradient(180deg,#9be7ec,var(--sea) 70%,#08506a);overflow:hidden;transition:transform .2s}
+#icon:hover{transform:scale(1.07) rotate(-4deg)}#icon .face{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 28px ui-monospace,monospace;text-shadow:0 2px 0 #08506a}
+#icon i{position:absolute;bottom:-10px;border-radius:50%;border:2px solid #fffa;animation:rise 3s linear infinite}@keyframes rise{to{transform:translateY(-90px);opacity:0}}
+#panel{position:fixed;right:24px;top:104px;width:min(360px,92vw);background:#fff radial-gradient(#e3eaef 1px,transparent 1.2px) 0 0/14px 14px;border:1px solid #c3ccd5;border-radius:18px;box-shadow:0 14px 36px #0003;z-index:30;display:none;overflow:hidden}
+#panel.on{display:block}#ph{background:linear-gradient(90deg,var(--sea),var(--sea2));color:#fff;padding:9px 14px;font:600 13px inherit;display:flex;gap:10px;align-items:center}#ph span{cursor:pointer}#ph b{flex:1}
+#log{max-height:280px;overflow:auto;padding:12px}.m{margin-bottom:8px;padding:7px 11px;border-radius:12px;white-space:pre-wrap}.u{background:var(--i);color:#fff;margin-left:30px}.b{background:#e4f6f7}
+.m button{font:11px inherit;border:1px solid var(--sea);color:var(--sea);background:#fff;border-radius:10px;cursor:pointer;margin-top:4px}
+#pills{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}#pills button{font:12px inherit;border:1px solid var(--sea);background:#fff;color:var(--sea);border-radius:20px;padding:4px 10px;cursor:pointer}#pills button.do{background:var(--sea);color:#fff}
+#pf{display:flex;gap:6px;padding:10px;border-top:1px solid #c3ccd5}#pf input{flex:1;padding:8px;border:1px solid #9aa4ad;border-radius:8px;font:inherit}#pf button{border:1px solid #9aa4ad;background:#fff;border-radius:8px;cursor:pointer;padding:0 10px}#pf button.rec{background:var(--a);color:#fff}
+#set{display:none;padding:12px;border-top:1px solid #c3ccd5;font-size:13px}#set.on{display:block}#set label{display:flex;justify-content:space-between;gap:8px;margin:6px 0}#set select{max-width:170px}
 #ring{position:absolute;border:4px solid var(--a);border-radius:14px;pointer-events:none;z-index:15;display:none;box-shadow:0 0 0 6px #e2512b33;animation:pop .5s}
-#arrow{position:absolute;font-size:34px;pointer-events:none;z-index:15;display:none}
-@keyframes pop{from{transform:scale(1.4);opacity:0}}
-#ink{position:fixed;inset:0;pointer-events:none;z-index:14}
+#arrow{position:absolute;font-size:34px;pointer-events:none;z-index:15;display:none}@keyframes pop{from{transform:scale(1.4);opacity:0}}
+#ink{position:absolute;left:0;top:0;pointer-events:none;z-index:14}
+#cap{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);max-width:640px;background:#1b2b3acc;color:#fff;padding:8px 16px;border-radius:12px;z-index:40;display:none;text-align:center}
+#sug{position:fixed;left:24px;bottom:64px;width:min(320px,90vw);background:#fff;border:1px solid #c3ccd5;border-radius:14px;box-shadow:0 10px 30px #0002;padding:14px;z-index:25;display:none}
+#sug .pad{background:#fff7c2;border-radius:6px;padding:8px 10px;font-size:13px;margin:8px 0;display:none}#sug:hover .pad{display:block}
+#sug button{font:12px inherit;border-radius:16px;padding:5px 12px;cursor:pointer;border:1px solid var(--sea);background:#fff;color:var(--sea);margin-right:4px}#sug button.do{background:var(--sea);color:#fff}
+[dir=rtl] #panel{right:auto;left:24px}[dir=rtl] #icon{right:auto;left:24px}
 </style></head><body>
-<h1>Meet <em>Bubbles</em></h1>
-<p class="d">A little sea buddy. Press <kbd>⌃ Control</kbd> + <kbd>⌥ Option</kbd> or tap the icon, then talk or type.</p>
+<h1 data-t="meet">Meet <em>Bubbles</em></h1>
+<p class="d" data-t="intro">A little sea buddy. Press Control + Option or tap the icon, then talk or type.</p>
 <div class="desk">
-<div class="card" id="c-mail"><b>Mail</b><p class="d">3 unread messages</p><button>Open inbox</button></div>
+<div class="card" id="c-mail"><b>Mail</b><p class="d">3 unread</p><button>Open inbox</button></div>
 <div class="card" id="c-notes"><b>Notes</b><p class="d">Shopping list, ideas</p><button>New note</button></div>
 <div class="card" id="c-music"><b>Music</b><p class="d">Nothing playing</p><button>Play</button></div>
 <div class="card" id="c-settings"><b>Settings</b><p class="d">Wi-Fi, sound, display</p><button>Open settings</button></div>
 </div>
-<p class="d" style="margin-top:22px">Try: "where is music?" · "draw a heart" · "what time is it" · "clear" · "tell me a joke"</p>
-<div id="icon" title="Bubbles"><i style="left:12px;width:8px;height:8px"></i><i style="left:40px;width:12px;height:12px;animation-delay:1.2s"></i><i style="left:26px;width:6px;height:6px;animation-delay:2s"></i><div class="face">c:</div></div>
-<div id="panel"><div id="ph"><span>bubbles</span><span style="cursor:pointer" onclick="tog()">×</span></div><div id="log"></div><form id="pf"><input id="q" placeholder="Ask Bubbles..."><button type="button" id="mic">🎤</button></form></div>
-<div id="ring"></div><div id="arrow">👉</div><canvas id="ink"></canvas>
+<p class="d" style="margin-top:22px" data-t="try">Try: "where is music?" · "draw a heart" · "shorter answers" · "tell me a joke"</p>
+<div style="height:70vh"></div><p class="d">Scroll test: drawings stay on what they point at ↑</p>
+
+<div id="icon"><i style="left:12px;width:8px;height:8px"></i><i style="left:40px;width:12px;height:12px;animation-delay:1.2s"></i><i style="left:26px;width:6px;height:6px;animation-delay:2s"></i><div class="face">c:</div></div>
+<div id="panel"><div id="ph"><b>bubbles</b><span id="stop" title="Stop">■</span><span id="gear" title="Settings">⚙</span><span id="x">×</span></div>
+<div id="log"></div><div id="pills"></div>
+<form id="pf"><input id="q"><button type="button" id="mic">🎤</button></form>
+<div id="set">
+<label><span data-t="lang">App language</span><select id="ui"><option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option></select></label>
+<label><span data-t="dict">Dictation language</span><select id="dl"></select></label>
+<label><span data-t="voice">Voice</span><select id="vo"></select></label>
+<label><span data-t="next">Suggest next steps</span><input type="checkbox" id="nx" checked></label>
+<label><span data-t="pro">Morning suggestions</span><input type="checkbox" id="pr" checked></label>
+<label><span data-t="prefs">How I answer</span><span id="pf_show" class="d"></span></label>
+<button id="forget" style="font:12px inherit">Forget my answer style</button>
+</div></div>
+<div id="ring"></div><div id="arrow">👉</div><canvas id="ink"></canvas><div id="cap"></div>
+<div id="sug"><b>☀️ <span data-t="sugt">A few things I can do for you</span></b><div id="sl"></div></div>
 <script>
-const $=id=>document.getElementById(id),panel=$('panel');
-function tog(){panel.classList.toggle('on');if(panel.classList.contains('on'))$('q').focus()}
-$('icon').onclick=tog;
-addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&(e.key=='Control'||e.key=='Alt')){tog()}});
-const say=(c,t)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').append(d);$('log').scrollTop=1e9;if(c=='b'&&'speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}};
+const $=id=>document.getElementById(id),S=localStorage,panel=$('panel');
+/* ---------- languages ---------- */
+const T={en:{meet:'Meet <em>Bubbles</em>',intro:'A little sea buddy. Press Control + Option or tap the icon, then talk or type.',try:'Try: "where is music?" · "draw a heart" · "shorter answers" · "tell me a joke"',lang:'App language',dict:'Dictation language',voice:'Voice',next:'Suggest next steps',pro:'Morning suggestions',prefs:'How I answer',sugt:'A few things I can do for you',ph:'Ask Bubbles…'},
+ar:{meet:'تعرّف على <em>Bubbles</em>',intro:'صديق بحري صغير. اضغط Control + Option أو اضغط على الأيقونة، ثم تحدث أو اكتب.',try:'جرّب: "أين الموسيقى؟" · "draw a heart"',lang:'لغة التطبيق',dict:'لغة الإملاء',voice:'الصوت',next:'اقتراح الخطوات التالية',pro:'اقتراحات الصباح',prefs:'طريقة إجابتي',sugt:'أشياء يمكنني فعلها لك',ph:'اسأل Bubbles…'},
+es:{meet:'Conoce a <em>Bubbles</em>',intro:'Un pequeño amigo marino. Pulsa Control + Option o toca el icono.',try:'Prueba: "where is music?" · "draw a heart"',lang:'Idioma de la app',dict:'Idioma de dictado',voice:'Voz',next:'Sugerir próximos pasos',pro:'Sugerencias matutinas',prefs:'Cómo respondo',sugt:'Cosas que puedo hacer por ti',ph:'Pregunta a Bubbles…'},
+fr:{meet:'Voici <em>Bubbles</em>',intro:'Un petit ami marin. Appuie sur Control + Option ou touche l\'icône.',try:'Essaie : "where is music?" · "draw a heart"',lang:'Langue de l\'app',dict:'Langue de dictée',voice:'Voix',next:'Suggérer les étapes',pro:'Suggestions du matin',prefs:'Ma façon de répondre',sugt:'Ce que je peux faire pour toi',ph:'Demande à Bubbles…'}};
+function setUI(l){const t=T[l]||T.en;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t])e.innerHTML=t[e.dataset.t]});$('q').placeholder=t.ph;S.bb_ui=l}
+$('ui').value=S.bb_ui||(navigator.language||'en').slice(0,2);if(!T[$('ui').value])$('ui').value='en';setUI($('ui').value);$('ui').onchange=()=>setUI($('ui').value);
+const DL=[['en-US','English'],['ar-SA','Arabic'],['es-ES','Spanish'],['fr-FR','French'],['de-DE','German'],['hi-IN','Hindi'],['ur-PK','Urdu'],['tr-TR','Turkish'],['id-ID','Indonesian'],['ja-JP','Japanese'],['ko-KR','Korean'],['zh-CN','Chinese'],['pt-BR','Portuguese'],['ru-RU','Russian'],['it-IT','Italian'],['nl-NL','Dutch'],['pl-PL','Polish'],['he-IL','Hebrew']];
+$('dl').innerHTML=DL.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('');$('dl').value=S.bb_dl||'en-US';$('dl').onchange=()=>{S.bb_dl=$('dl').value;fillVoices()};
+function fillVoices(){const v=speechSynthesis.getVoices(),lc=$('dl').value.slice(0,2),own=v.filter(x=>x.lang.startsWith(lc)),list=own.length?own:v;$('vo').innerHTML=list.map(x=>`<option>${x.name}</option>`).join('');if(S.bb_vo&&list.some(x=>x.name==S.bb_vo))$('vo').value=S.bb_vo}
+if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=fillVoices;fillVoices()}$('vo').onchange=()=>S.bb_vo=$('vo').value;
+['nx','pr'].forEach(k=>{if(S['bb_'+k]=='0')$(k).checked=false;$(k).onchange=()=>S['bb_'+k]=$(k).checked?'1':'0'});
+/* ---------- panel ---------- */
+function tog(){panel.classList.toggle('on');if(panel.classList.contains('on')){$('q').focus();$('cap').style.display='none'}}
+$('icon').onclick=tog;$('x').onclick=tog;$('gear').onclick=()=>$('set').classList.toggle('on');
+addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&(e.key=='Control'||e.key=='Alt'))tog()});
+/* close chat, keep answer: clicking outside while speaking shows captions */
+document.addEventListener('pointerdown',e=>{if(panel.classList.contains('on')&&!panel.contains(e.target)&&!$('icon').contains(e.target)&&speechSynthesis.speaking){panel.classList.remove('on');$('cap').textContent=lastAns;$('cap').style.display='block'}});
+$('stop').onclick=()=>{speechSynthesis.cancel();$('cap').style.display='none'};
+/* ---------- answer style memory ---------- */
+let prefs=JSON.parse(S.bb_p||'[]');const showP=()=>$('pf_show').textContent=prefs.length?prefs.join(', '):'normal';showP();
+$('forget').onclick=()=>{prefs=[];S.bb_p='[]';showP();say('b','Okay, back to my normal style.')};
+function style(t){if(prefs.includes('short'))t=t.split(/(?<=[.!?])\s/)[0];if(prefs.includes('simple'))t=t.replace(/circled/g,'marked');return t}
+/* ---------- speaking ---------- */
+let lastAns='';
+function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=$('dl').value;const v=speechSynthesis.getVoices().find(x=>x.name==$('vo').value);if(v)u.voice=v;u.onend=()=>$('cap').style.display='none';speechSynthesis.speak(u)}
+function say(c,t,extra){const d=document.createElement('div');d.className='m '+c;d.textContent=t;if(extra)d.append(document.createElement('br'),extra);$('log').append(d);$('log').scrollTop=1e9;if(c=='b'){lastAns=t;speak(t)}}
+/* ---------- pointing + drawings that scroll with the page ---------- */
+const cv=$('ink'),cx=cv.getContext('2d');function fit(){cv.width=document.documentElement.scrollWidth;cv.height=document.documentElement.scrollHeight;cv.style.width=cv.width+'px';cv.style.height=cv.height+'px'}fit();addEventListener('resize',fit);
 function point(el){const r=el.getBoundingClientRect(),ring=$('ring'),ar=$('arrow');Object.assign(ring.style,{display:'block',left:r.left+scrollX-8+'px',top:r.top+scrollY-8+'px',width:r.width+16+'px',height:r.height+16+'px'});ring.style.animation='none';ring.offsetHeight;ring.style.animation='';Object.assign(ar.style,{display:'block',left:r.left+scrollX-48+'px',top:r.top+scrollY+r.height/2-22+'px'});el.scrollIntoView({behavior:'smooth',block:'center'})}
-const cv=$('ink'),cx=cv.getContext('2d');const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();onresize=fit;
-function heart(){fit();cx.strokeStyle='#e2512b';cx.lineWidth=5;cx.lineCap='round';const cxm=innerWidth/2,cy=innerHeight/2;let t=0;cx.beginPath();const s=()=>{const x=16*Math.sin(t)**3,y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);const px=cxm+x*9,py=cy-y*9;t?cx.lineTo(px,py):cx.moveTo(px,py);cx.stroke();t+=.06;if(t<6.35)requestAnimationFrame(s)};s()}
+const drawings=JSON.parse(S.bb_d||'[]');
+function heart(ox,oy,save=true){cx.strokeStyle='#e2512b';cx.lineWidth=5;cx.lineCap='round';let t=0;cx.beginPath();const s=()=>{const x=16*Math.sin(t)**3,y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);const px=ox+x*8,py=oy-y*8;t?cx.lineTo(px,py):cx.moveTo(px,py);cx.stroke();t+=.06;if(t<6.35)requestAnimationFrame(s)};s();
+ if(save){drawings.push({ox,oy,at:Date.now()});S.bb_d=JSON.stringify(drawings.slice(-20))}}
 function clear(){cx.clearRect(0,0,cv.width,cv.height);$('ring').style.display=$('arrow').style.display='none'}
+/* ---------- brain ---------- */
 const jokes=['Why do fish live in salt water? Because pepper makes them sneeze.','What did the ocean say to the beach? Nothing, it just waved.','Why are fish so smart? They live in schools.'];
+let lastTopic='';
 function brain(q){const l=q.toLowerCase();
- for(const k of['mail','notes','music','settings'])if(l.includes(k)||(k=='mail'&&/inbox|email/.test(l))){point($('c-'+k));return'Right here! I circled '+k+' for you.'}
- if(/heart|draw/.test(l)){heart();return'Drawing a heart for you c:'}
- if(/clear|erase|stop/.test(l)){clear();return'All clean.'}
- if(/time|date/.test(l))return'It is '+new Date().toLocaleString()+'.';
- if(/joke|funny/.test(l))return jokes[Math.random()*jokes.length|0];
- if(/who are you|your name/.test(l))return'I am Bubbles, a little sea buddy.';
- if(/hi|hello|hey/.test(l))return'Hiii c: Ask me where something is and I will point at it.';
- return'I only know a few tricks. Try "where is mail?" or "draw a heart".';}
-$('pf').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;$('q').value='';say('u',v);setTimeout(()=>say('b',brain(v)),300)};
+ if(/shorter|short answers|be brief/.test(l)){if(!prefs.includes('short'))prefs.push('short');S.bb_p=JSON.stringify(prefs);showP();lastTopic='pref';return'Got it. I\'ll keep answers short from now on.'}
+ if(/simpler|simple words/.test(l)){if(!prefs.includes('simple'))prefs.push('simple');S.bb_p=JSON.stringify(prefs);showP();lastTopic='pref';return'Okay, simpler words from now on.'}
+ if(/stop suggest|no suggestions/.test(l)){$('nx').checked=false;S.bb_nx='0';return'Okay, no more next-step suggestions.'}
+ for(const k of['mail','notes','music','settings'])if(l.includes(k)||(k=='mail'&&/inbox|email/.test(l))){point($('c-'+k));lastTopic=k;return'Right here! I circled '+k+' for you. Tap its button to open it.'}
+ if(/heart|draw/.test(l)){heart(innerWidth/2+scrollX,innerHeight/2+scrollY);lastTopic='draw';return'Drawing a heart for you. It stays put when you scroll.'}
+ if(/clear|erase/.test(l)){clear();lastTopic='';return'All clean.'}
+ if(/time|date/.test(l)){lastTopic='time';return'It is '+new Date().toLocaleString()+'.'}
+ if(/joke|funny/.test(l)){lastTopic='joke';return jokes[Math.random()*jokes.length|0]}
+ if(/hi|hello|hey|مرحبا|hola|salut/.test(l)){lastTopic='hi';return'Hiii c: Ask me where something is and I\'ll point at it.'}
+ lastTopic='';return'I only know a few tricks so far. Try "where is mail?" or "draw a heart".'}
+const NEXT={mail:['Where are my notes?','Draw a heart'],notes:['Where is music?','What time is it?'],music:['Tell me a joke','Where is settings?'],settings:['Shorter answers','Clear'],draw:['Clear','Draw another heart'],joke:['Another joke','Draw a heart'],time:['Where is mail?','Tell me a joke'],hi:['Where is music?','Draw a heart'],pref:['Tell me a joke','Simpler words'],'':['Where is mail?','Draw a heart']};
+function pills(){$('pills').innerHTML='';if(!$('nx').checked)return;(NEXT[lastTopic]||NEXT['']).forEach((p,i)=>{const b=document.createElement('button');b.textContent=p;if(i==1)b.className='do';b.onclick=()=>ask(p);$('pills').append(b)})}
+function ask(v){say('u',v);setTimeout(()=>{const a=style(brain(v));let ex=null;if(lastTopic=='draw'){ex=document.createElement('button');ex.textContent='▶ replay drawing';const d=drawings[drawings.length-1];ex.onclick=()=>{d.oy>0&&scrollTo({top:d.oy-innerHeight/2,behavior:'smooth'});heart(d.ox,d.oy,false)}}say('b',a,ex);pills()},250)}
+$('pf').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;$('q').value='';ask(v)};
+/* ---------- dictation ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-$('mic').onclick=()=>{if(!SR){say('b','Voice is not supported here, so please type.');return}const r=new SR();r.lang='en-US';$('mic').classList.add('rec');r.onresult=e=>{$('q').value=e.results[0][0].transcript;$('pf').requestSubmit()};r.onerror=()=>say('b','I could not hear you. Please type instead.');r.onend=()=>$('mic').classList.remove('rec');r.start()};
-say('b','Hi, I am Bubbles c: Ask me where something is!');
+$('mic').onclick=()=>{if(!SR){say('b','Voice isn\'t supported here, so please type.');return}const r=new SR();r.lang=$('dl').value;$('mic').classList.add('rec');r.onresult=e=>{ask(e.results[0][0].transcript)};r.onerror=()=>say('b','I couldn\'t hear you. Please type instead.');r.onend=()=>$('mic').classList.remove('rec');r.start()};
+/* ---------- morning suggestions: Do it / Adjust / Nah ---------- */
+const IDEAS=[{t:'Make you a notes list for today',plan:'1. Open Notes\n2. Add a list titled with today\'s date\n3. Point at it for you',go:'where is notes'},
+{t:'Find something to play',plan:'1. Find Music\n2. Circle the Play button',go:'where is music'},
+{t:'Cheer you up',plan:'1. Tell a sea joke\n2. Draw a heart',go:'tell me a joke'}];
+function suggestions(){const today=new Date().toDateString();if(!$('pr').checked||S.bb_sd==today)return;$('sug').style.display='block';
+ $('sl').innerHTML='';IDEAS.forEach((it,i)=>{const w=document.createElement('div');w.style.margin='10px 0';w.innerHTML=`<div>${it.t}</div><div class="pad">${it.plan.replace(/\n/g,'<br>')}</div>`;
+  const d=document.createElement('button');d.className='do';d.textContent='Do it';d.onclick=()=>{w.remove();if(!panel.classList.contains('on'))tog();ask(it.go);done()};
+  const a=document.createElement('button');a.textContent='Adjust';a.onclick=()=>{w.remove();if(!panel.classList.contains('on'))tog();$('q').value=it.t+', but ';$('q').focus();done()};
+  const n=document.createElement('button');n.textContent='Nah';n.onclick=()=>{w.remove();done()};w.append(d,a,n);$('sl').append(w)});
+ function done(){if(!$('sl').children.length){$('sug').style.display='none';S.bb_sd=today}}}
+setTimeout(suggestions,800);
+say('b','Hi, I\'m Bubbles c: Ask me where something is!');pills();
 </script></body></html>
