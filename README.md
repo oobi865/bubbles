@@ -5,10 +5,10 @@
 **A little sea buddy for your computer.**
 It points at things, draws for you, and chats with you.
 
-[![Version](https://img.shields.io/badge/version-1.1.0-0e7c9a)](https://github.com/oobi865/bubbles/releases/tag/v1.1.0)
+[![Version](https://img.shields.io/badge/version-1.2.0-0e7c9a)](https://github.com/oobi865/bubbles/releases/tag/v1.2.0)
 [![Mac](https://img.shields.io/badge/macOS-supported-1d1a16)](https://github.com/oobi865/bubbles/releases/latest)
 [![Windows](https://img.shields.io/badge/Windows-supported-1d1a16)](https://github.com/oobi865/bubbles/releases/latest)
-### [⬇️ Download Bubbles 1.1.0](https://github.com/oobi865/bubbles/releases/latest)
+### [⬇️ Download Bubbles 1.2.0](https://github.com/oobi865/bubbles/releases/latest)
 
 </div>
 
@@ -32,8 +32,8 @@ All installers are on the **[Releases page](https://github.com/oobi865/bubbles/r
 ### 🍎 On a Mac
 
 1. Go to the **[latest release](https://github.com/oobi865/bubbles/releases/latest)**.
-2. Under **Assets**, click **`Bubbles-1.1.0-mac.dmg`** to download it.
-3. Open your **Downloads** folder and double-click **`Bubbles-1.1.0-mac.dmg`**.
+2. Under **Assets**, click **`Bubbles-1.2.0-mac.dmg`** to download it.
+3. Open your **Downloads** folder and double-click **`Bubbles-1.2.0-mac.dmg`**.
 4. A window opens. **Drag the Bubbles icon onto the Applications folder.**
 5. Close the window, then eject the "Bubbles" disk in Finder's sidebar.
 6. Open your **Applications** folder.
@@ -47,13 +47,27 @@ All installers are on the **[Releases page](https://github.com/oobi865/bubbles/r
 ### 🪟 On Windows
 
 1. Go to the **[latest release](https://github.com/oobi865/bubbles/releases/latest)**.
-2. Under **Assets**, click **`Bubbles-1.1.0-Setup.exe`** to download it.
+2. Under **Assets**, click **`Bubbles-1.2.0-Setup.exe`** to download it.
 3. If your browser warns about the file, choose **Keep**.
-4. Open your **Downloads** folder and double-click **`Bubbles-1.1.0-Setup.exe`**.
+4. Open your **Downloads** folder and double-click **`Bubbles-1.2.0-Setup.exe`**.
 5. If you see **"Windows protected your PC"**, click **More info**, then **Run anyway**.
 6. Follow the installer: pick where to install, then click **Install**.
 7. Click **Finish**. Bubbles opens.
 8. Done! 🎉 Find Bubbles in your **Start menu** or on your desktop.
+
+---
+
+## 🐟 Bubbles' Bowl
+
+A little fishbowl lives at the top of your screen, like a notch.
+
+1. Hover over the black pill at the top of your screen and click it.
+2. Pick a fish breed: Goldfish, Betta, Guppy, Clownfish, Angelfish, Neon tetra, Koi, Molly, Pufferfish, Discus, Oscar or Platy.
+3. Type a name for your fish.
+4. Click **+ Add fish** for more friends (up to 6). Click a fish to select it.
+5. Click **🍤 Feed** and watch them swim to the food.
+
+Your fish and their names are saved on your computer.
 
 ---
 
@@ -108,6 +122,6 @@ Every push to `main` builds the Mac and Windows installers on GitHub and publish
 
 <div align="center">
 
-Made with 🫧 by **oobi865** · Version 1.1.0
+Made with 🫧 by **oobi865** · Version 1.2.0
 
 </div>
