@@ -32,7 +32,7 @@ All installers are on the **[Releases page](https://github.com/oobi865/bubbles/r
 ### 🍎 On a Mac
 
 1. Go to the **[latest release](https://github.com/oobi865/bubbles/releases/latest)**.
-2. Under **Assets**, click **`Bubbles-1.2.0-mac.dmg`** to download it.
+2. Under **Assets**, download **`Bubbles-1.2.0-mac.dmg`** (or **`Bubbles-1.2.0-mac.zip`** for the standalone `Bubbles.app`).
 3. Open your **Downloads** folder and double-click **`Bubbles-1.2.0-mac.dmg`**.
 4. A window opens. **Drag the Bubbles icon onto the Applications folder.**
 5. Close the window, then eject the "Bubbles" disk in Finder's sidebar.
@@ -43,6 +43,8 @@ All installers are on the **[Releases page](https://github.com/oobi865/bubbles/r
 9. Done! 🎉 From now on, open Bubbles like any other app.
 
 > This version is built for Macs with Apple silicon (M1, M2, M3, M4 and newer).
+
+If you downloaded the ZIP instead, double-click it to extract `Bubbles.app`, then move the app to your Applications folder.
 
 ### 🪟 On Windows
 
@@ -116,7 +118,7 @@ You need [Node.js](https://nodejs.org) 20 or newer.
 4. Run it: `npm start`
 5. Build installers: `npm run dist` (files appear in `dist/`)
 
-Every push to `main` builds the Mac and Windows installers on GitHub and publishes them to Releases.
+Every push to `main` builds the Mac DMG and standalone `.app` ZIP plus the Windows installer on GitHub and publishes them to Releases.
 
 ---
 
