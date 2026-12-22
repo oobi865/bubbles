@@ -4,6 +4,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     strategy:
@@ -19,9 +22,11 @@ jobs:
       - run: npx electron-builder --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: Bubbles-${{ matrix.os }}
-          path: |
+          tag_name: v1.0.0
+          name: Bubbles 1.0.0
+          body: "First release of Bubbles. Mac: download Bubbles-1.0.0-mac.dmg. Windows: download Bubbles-1.0.0-Setup.exe. See the README for step-by-step install instructions."
+          files: |
             dist/*.dmg
             dist/*.exe
