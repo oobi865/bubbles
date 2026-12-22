@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bubbles Bowl</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:transparent;font:13px/1.4 "Lucida Grande",Geneva,Verdana,sans-serif;color:#fff;overflow:hidden}
+body.preview{background:#f4f7f9 radial-gradient(#c9d6df 1px,transparent 1.2px) 0 0/18px 18px;height:100vh}
+#notch{position:fixed;top:0;left:50%;transform:translateX(-50%);width:200px;height:34px;background:#000;border-radius:0 0 18px 18px;overflow:hidden;transition:width .45s cubic-bezier(.2,.9,.3,1.2),height .45s cubic-bezier(.2,.9,.3,1.2),border-radius .45s;cursor:pointer;box-shadow:0 6px 20px #0004}
+#notch.open{width:380px;height:300px;border-radius:0 0 28px 28px;cursor:default}
+#mini{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;font-size:12px;opacity:.9}
+#mini i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#bff6ff,#2aa3d8 60%,#0b5f9a)}
+#notch.open #mini{display:none}
+#full{display:none;padding:14px 16px}#notch.open #full{display:block}
+#bowlwrap{position:relative;height:160px;border-radius:50% 50% 46% 46%/30% 30% 70% 70%;background:linear-gradient(#0000 18%,#6fd6ec55 19%,#2aa3d8aa 70%,#0b5f9a);border:2px solid #bff6ff88;overflow:hidden;box-shadow:inset 0 -10px 30px #0b5f9a,inset 0 8px 18px #fff3}
+#bowl{position:absolute;inset:0;width:100%;height:100%}
+#name{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:bold;text-shadow:0 1px 2px #0008}
+.row{display:flex;gap:6px;margin-top:10px;align-items:center}
+select,input{flex:1;min-width:0;font:inherit;padding:5px 8px;border-radius:8px;border:1px solid #444;background:#1a1a1a;color:#fff}
+button{font:inherit;padding:5px 12px;border-radius:14px;border:0;cursor:pointer;color:#fff;background:linear-gradient(#8fd0ff,#2f8fe0 50%,#1a6fc4 51%,#4aa8f5)}
+button.g{background:#333}
+#hint{position:fixed;top:330px;left:0;right:0;text-align:center;color:#5a6b7a;display:none}body.preview #hint{display:block}
+</style></head><body>
+<div id="notch"><div id="mini"><i></i><span id="mname">Bubbles' Bowl</span></div>
+<div id="full"><div id="bowlwrap"><canvas id="bowl"></canvas><div id="name"></div></div>
+<div class="row"><select id="breed"></select><input id="nm" maxlength="20" placeholder="Name your fish"></div>
+<div class="row"><button id="feed">🍤 Feed</button><button id="add" class="g">+ Add fish</button><button id="rm" class="g">Remove</button><span style="flex:1"></span><button id="close" class="g">×</button></div></div></div>
+<p id="hint">Click the notch at the top to open the bowl.</p>
+<script>
+if(!window.bubblesDesktop)document.body.classList.add('preview');
+const $=id=>document.getElementById(id),S=localStorage;
+const BREEDS={'Goldfish':['#ff9a2e','#ffcf6e'],'Betta':['#c0264a','#5b2bd1'],'Guppy':['#3ad1a0','#ffd23f'],'Clownfish':['#ff7a1a','#ffffff'],'Angelfish':['#e9e4d0','#3a3a3a'],'Neon tetra':['#2fb7ff','#ff3b3b'],'Koi':['#ffffff','#ff5a1f'],'Molly':['#222222','#ffcc33'],'Pufferfish':['#d8c27a','#6b5b2e'],'Discus':['#2a7de1','#ff8f3a'],'Oscar':['#3b3b3b','#ff6a00'],'Platy':['#ff4f4f','#ffd27a']};
+$('breed').innerHTML=Object.keys(BREEDS).map(b=>`<option>${b}</option>`).join('');
+let fish=JSON.parse(S.bb_fish||'null')||[{breed:'Goldfish',name:'Bubbles'}],sel=0,food=[];
+const save=()=>{S.bb_fish=JSON.stringify(fish.map(f=>({breed:f.breed,name:f.name})))};
+fish.forEach(f=>Object.assign(f,{x:60+Math.random()*200,y:50+Math.random()*60,vx:(Math.random()<.5?-1:1)*.6,vy:0,t:Math.random()*6}));
+function ui(){const f=fish[sel];$('breed').value=f.breed;$('nm').value=f.name;$('name').textContent=fish.map(f=>f.name).join(' · ');$('mname').textContent=f.name+"'s Bowl"}
+ui();
+$('breed').onchange=()=>{fish[sel].breed=$('breed').value;save();ui()};
+$('nm').oninput=()=>{fish[sel].name=$('nm').value.trim()||'Fishy';save();$('name').textContent=fish.map(f=>f.name).join(' · ');$('mname').textContent=fish[sel].name+"'s Bowl"};
+$('add').onclick=()=>{if(fish.length>=6)return;const b=Object.keys(BREEDS)[Math.random()*12|0];fish.push({breed:b,name:'New fish',x:180,y:60,vx:.7,vy:0,t:0});sel=fish.length-1;save();ui();$('nm').focus();$('nm').select()};
+$('rm').onclick=()=>{if(fish.length<2)return;fish.splice(sel,1);sel=0;save();ui()};
+$('feed').onclick=()=>{for(let i=0;i<6;i++)food.push({x:40+Math.random()*(W-80),y:30,vy:.3+Math.random()*.3})};
+const n=$('notch');n.onclick=e=>{if(!n.classList.contains('open')){n.classList.add('open');window.bubblesDesktop?.setOpen(true)}};
+$('close').onclick=e=>{e.stopPropagation();n.classList.remove('open');window.bubblesDesktop?.setOpen(false)};
+n.onmouseenter=()=>window.bubblesDesktop?.setOpen(true);n.onmouseleave=()=>{if(!n.classList.contains('open'))window.bubblesDesktop?.setOpen(false)};
+const cv=$('bowl'),x=cv.getContext('2d');let W=340,H=160;
+new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width||340;H=r.height||160;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}).observe(cv);
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;fish.forEach((f,i)=>{if(Math.hypot(f.x-mx,f.y-my)<20){sel=i;ui()}})};
+function drawFish(f,i){const [c1,c2]=BREEDS[f.breed]||BREEDS.Goldfish,dir=f.vx<0?-1:1,w=Math.sin(f.t*6)*4,s=f.breed=='Pufferfish'?1.25:f.breed=='Neon tetra'||f.breed=='Guppy'?.75:1;
+ x.save();x.translate(f.x,f.y);x.scale(dir*s,s);
+ x.fillStyle=c2;x.beginPath();x.moveTo(-12,0);x.lineTo(-24,-9+w);x.lineTo(-24,9+w);x.closePath();x.fill();
+ if(f.breed=='Betta'||f.breed=='Angelfish'){x.beginPath();x.moveTo(-4,-7);x.quadraticCurveTo(-2,-20+w,6,-8);x.fill();x.beginPath();x.moveTo(-4,7);x.quadraticCurveTo(-2,20-w,6,8);x.fill()}
+ const g=x.createLinearGradient(0,-9,0,9);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.ellipse(0,0,15,f.breed=='Discus'||f.breed=='Angelfish'?11:8,0,0,7);x.fill();
+ if(f.breed=='Clownfish'){x.fillStyle='#fff';x.fillRect(-3,-8,3,16);x.fillRect(6,-6,2,12)}
+ x.fillStyle='#fff';x.beginPath();x.arc(8,-2,2.6,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(8.6,-2,1.3,0,7);x.fill();
+ x.restore();if(i==sel){x.strokeStyle='#fff8';x.lineWidth=1;x.beginPath();x.arc(f.x,f.y,22,0,7);x.stroke()}}
+let bub=[];
+(function loop(){x.clearRect(0,0,W,H);
+ if(Math.random()<.05)bub.push({x:Math.random()*W,y:H,r:1+Math.random()*3});bub=bub.filter(b=>(b.y-=.6)>0);x.strokeStyle='#fff9';bub.forEach(b=>{x.beginPath();x.arc(b.x+Math.sin(b.y/9),b.y,b.r,0,7);x.stroke()});
+ x.fillStyle='#d9b26a';x.beginPath();x.ellipse(W/2,H+10,W/2,24,0,0,7);x.fill();
+ food=food.filter(p=>p.y<H-14);food.forEach(p=>{p.y+=p.vy;x.fillStyle='#c26a2b';x.fillRect(p.x,p.y,3,3)});
+ fish.forEach((f,i)=>{f.t+=.016;const tgt=food[0];if(tgt){const dx=tgt.x-f.x,dy=tgt.y-f.y,d=Math.hypot(dx,dy);f.vx+=dx/d*.05;f.vy+=dy/d*.05;if(d<8)food.shift()}else{f.vy+=(Math.sin(f.t+i)*.02)}
+  f.vx=Math.max(-1.6,Math.min(1.6,f.vx));f.vy=Math.max(-1,Math.min(1,f.vy))*.98;if(Math.abs(f.vx)<.3)f.vx=f.vx<0?-.4:.4;
+  f.x+=f.vx;f.y+=f.vy;if(f.x<28||f.x>W-28)f.vx*=-1;f.x=Math.max(28,Math.min(W-28,f.x));if(f.y<45||f.y>H-26)f.vy*=-1;f.y=Math.max(45,Math.min(H-26,f.y));drawFish(f,i)});
+ requestAnimationFrame(loop)})();
+</script></body></html>
