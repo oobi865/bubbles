@@ -2,6 +2,23 @@
 
 # 🫧 Bubbles
 
+## Quick install
+- **Mac and Linux:** `curl -fsSL https://raw.githubusercontent.com/oobi865/bubbles/main/install.sh | sh`
+- **Windows (PowerShell):** `irm https://raw.githubusercontent.com/oobi865/bubbles/main/install.ps1 | iex`
+- **npm (Bubbles Code only):** `npm i -g github:oobi865/bubbles`
+
+On Mac, the curl install avoids the "Bubbles can't be opened" warning.
+
+## Mac says "Bubbles can't be opened"?
+Bubbles isn't signed by Apple yet. Do one of these:
+1. In Finder, right-click Bubbles in Applications, choose **Open**, then click **Open** again.
+2. Or open System Settings > Privacy & Security, scroll down, and click **Open Anyway**.
+3. Or run `xattr -cr /Applications/Bubbles.app` in Terminal.
+
+## Bubbles Code
+Bubbles Code is an AI coding helper for your terminal. Set `ANTHROPIC_API_KEY`, then run `bubbles-code`. Commands: /add, /files, /write, /run, /clear, /help, /exit.
+
+
 **A little sea buddy for your computer.**
 It points at things, draws for you, and chats with you.
 
