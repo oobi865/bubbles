@@ -17,9 +17,9 @@
     "productName": "Bubbles",
     "files": ["main.js", "preload.js", "app/**"],
     "mac": {
-      "target": "dmg",
+      "target": ["dmg", "zip"],
       "category": "public.app-category.productivity",
-      "artifactName": "Bubbles-1.2.0-mac.dmg"
+      "artifactName": "Bubbles-1.2.0-mac.${ext}"
     },
     "dmg": {
       "window": { "width": 660, "height": 400 },

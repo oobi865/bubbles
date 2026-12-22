@@ -26,7 +26,8 @@ jobs:
         with:
           tag_name: v1.2.0
           name: Bubbles 1.2.0
-          body: "Bubbles 1.2.0 adds Bubbles' Bowl: a fishbowl that lives at the top of your screen like a notch. Pick from 12 fish breeds, name each fish, add up to 6 fish, and feed them. Mac: Bubbles-1.2.0-mac.dmg. Windows: Bubbles-1.2.0-Setup.exe."
+          body: "Bubbles 1.2.0 adds Bubbles' Bowl: a fishbowl that lives at the top of your screen like a notch. Pick from 12 fish breeds, name each fish, add up to 6 fish, and feed them. Mac: Bubbles-1.2.0-mac.dmg or Bubbles-1.2.0-mac.zip (contains Bubbles.app). Windows: Bubbles-1.2.0-Setup.exe."
           files: |
             dist/*.dmg
+            dist/*.zip
             dist/*.exe
