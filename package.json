@@ -1,7 +1,8 @@
 {
   "name": "bubbles",
   "productName": "Bubbles",
-  "version": "1.2.0",
+  "version": "1.3.0",
+  "bin": { "bubbles-code": "cli/bubbles-code.js" },
   "description": "A little sea buddy for your computer",
   "main": "main.js",
   "scripts": {
@@ -15,11 +16,12 @@
   "build": {
     "appId": "com.bubbles.buddy",
     "productName": "Bubbles",
-    "files": ["main.js", "preload.js", "app/**"],
+    "files": ["main.js", "preload.js", "app/**", "cli/**"],
     "mac": {
+      "icon": "build/icon.png",
       "target": ["dmg", "zip"],
       "category": "public.app-category.productivity",
-      "artifactName": "Bubbles-1.2.0-mac.${ext}"
+      "artifactName": "Bubbles-1.3.0-mac.${ext}"
     },
     "dmg": {
       "window": { "width": 660, "height": 400 },
@@ -30,7 +32,7 @@
     },
     "win": {
       "target": "nsis",
-      "artifactName": "Bubbles-1.2.0-Setup.exe"
+      "artifactName": "Bubbles-1.3.0-Setup.exe"
     },
     "nsis": {
       "oneClick": false,
