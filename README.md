@@ -22,10 +22,10 @@ Bubbles Code is an AI coding helper for your terminal. Set `ANTHROPIC_API_KEY`, 
 **A little sea buddy for your computer.**
 It points at things, draws for you, and chats with you.
 
-[![Version](https://img.shields.io/badge/version-1.2.0-0e7c9a)](https://github.com/oobi865/bubbles/releases/tag/v1.2.0)
+[![Version](https://img.shields.io/badge/version-1.3.0-0e7c9a)](https://github.com/oobi865/bubbles/releases/tag/v1.3.0)
 [![Mac](https://img.shields.io/badge/macOS-supported-1d1a16)](https://github.com/oobi865/bubbles/releases/latest)
 [![Windows](https://img.shields.io/badge/Windows-supported-1d1a16)](https://github.com/oobi865/bubbles/releases/latest)
-### [⬇️ Download Bubbles 1.2.0](https://github.com/oobi865/bubbles/releases/latest)
+### [⬇️ Download Bubbles 1.3.0](https://github.com/oobi865/bubbles/releases/latest)
 
 </div>
 
@@ -49,8 +49,8 @@ All installers are on the **[Releases page](https://github.com/oobi865/bubbles/r
 ### 🍎 On a Mac
 
 1. Go to the **[latest release](https://github.com/oobi865/bubbles/releases/latest)**.
-2. Under **Assets**, download **`Bubbles-1.2.0-mac.dmg`** (or **`Bubbles-1.2.0-mac.zip`** for the standalone `Bubbles.app`).
-3. Open your **Downloads** folder and double-click **`Bubbles-1.2.0-mac.dmg`**.
+2. Under **Assets**, download **`Bubbles-1.3.0-mac.dmg`** (or **`Bubbles-1.3.0-mac.zip`** for the standalone `Bubbles.app`).
+3. Open your **Downloads** folder and double-click **`Bubbles-1.3.0-mac.dmg`**.
 4. A window opens. **Drag the Bubbles icon onto the Applications folder.**
 5. Close the window, then eject the "Bubbles" disk in Finder's sidebar.
 6. Open your **Applications** folder.
@@ -66,9 +66,9 @@ If you downloaded the ZIP instead, double-click it to extract `Bubbles.app`, the
 ### 🪟 On Windows
 
 1. Go to the **[latest release](https://github.com/oobi865/bubbles/releases/latest)**.
-2. Under **Assets**, click **`Bubbles-1.2.0-Setup.exe`** to download it.
+2. Under **Assets**, click **`Bubbles-1.3.0-Setup.exe`** to download it.
 3. If your browser warns about the file, choose **Keep**.
-4. Open your **Downloads** folder and double-click **`Bubbles-1.2.0-Setup.exe`**.
+4. Open your **Downloads** folder and double-click **`Bubbles-1.3.0-Setup.exe`**.
 5. If you see **"Windows protected your PC"**, click **More info**, then **Run anyway**.
 6. Follow the installer: pick where to install, then click **Install**.
 7. Click **Finish**. Bubbles opens.
@@ -141,6 +141,6 @@ Every push to `main` builds the Mac DMG and standalone `.app` ZIP plus the Windo
 
 <div align="center">
 
-Made with 🫧 by **oobi865** · Version 1.2.0
+Made with 🫧 by **oobi865** · Version 1.3.0
 
 </div>
