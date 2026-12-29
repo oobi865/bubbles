@@ -103,6 +103,8 @@ Your fish and their names are saved on your computer.
 | `what time is it` | Bubbles tells you the time |
 | `tell me a joke` | A sea joke 🐟 |
 | `clear` | Cleans up the drawings |
+| `timer 5 min` | Bubbles tells you when time's up |
+| `what's on my screen?` | Bubbles looks and explains (needs `ANTHROPIC_API_KEY`) |
 
 ---
 
