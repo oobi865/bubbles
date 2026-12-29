@@ -31,12 +31,16 @@ const BANG_HELP=`
   !save <name>          save this chat   !load <name>          !sessions
   !model <id>           switch the AI model
   !undo                 undo the last /write
+  !team <job>           coder, tester and fixer agents work on it in turn
+  !skill save <name> <agent|team> <job>   save a job    !skill run <name>    !skills
+  !routine start <skill> <minutes>   rerun a skill on a timer    !routine stop|list
 `;
 
 function make(ctx){ // ctx: {history, ask, copilot, COPILOT, getModel, setModel, undo}
   const confirm=(q,s)=>new Promise(r=>q(s+' (y/n) ',a=>r(/^y/i.test(a))));
   return async function bang(line,q){
     const [cmd,...rest]=line.trim().split(/\s+/),arg=rest.join(' ');
+    if(await require('./team').handle(cmd,rest,q,ctx,AGENTS,memText))return;
     switch(cmd){
       case 'help':return console.log(BANG_HELP);
       case 'agents':return Object.entries(AGENTS).forEach(([n,d])=>console.log('  '+n.padEnd(11)+d.replace(/^You are the \w+ agent\. /,'')));

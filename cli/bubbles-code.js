@@ -17,7 +17,7 @@ function openUrl(u){const c=process.platform=='darwin'?'open':process.platform==
 async function copilot(job,q,sys=COPILOT){if(!KEY)return noKey();const msgs=[{role:'user',content:'Job: '+job}];console.log('\n🧭 Copilot is on it. I ask before every step.\n');
  for(let step=1;step<=15;step++){let r;try{r=(await call(sys,msgs)).trim().split('\n')[0]}catch(e){return console.log('Copilot error: '+e.message)}
   msgs.push({role:'assistant',content:r});
-  if(r.startsWith('DONE:')){console.log('✅ '+r.slice(5).trim()+'  '+pick(FACES)+'\n');return}
+  if(r.startsWith('DONE:')){console.log('✅ '+r.slice(5).trim()+'  '+pick(FACES)+'\n');return r.slice(5).trim()}
   const isOpen=r.startsWith('OPEN:'),what=r.replace(/^(RUN|OPEN):\s*/,'');
   const ok=await new Promise(res=>q('Step '+step+(isOpen?' · open ':' · run ')+what+'  (y/n) ',a=>res(/^y/i.test(a))));
   if(!ok){console.log('Stopped. No worries, plenty of fish in the sea.\n');return}
