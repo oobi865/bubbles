@@ -27,16 +27,17 @@ if(!window.bubblesDesktop)document.body.classList.add('preview');
 const $=id=>document.getElementById(id),S=localStorage;
 const BREEDS={'Goldfish':['#ff9a2e','#ffcf6e'],'Betta':['#c0264a','#5b2bd1'],'Guppy':['#3ad1a0','#ffd23f'],'Clownfish':['#ff7a1a','#ffffff'],'Angelfish':['#e9e4d0','#3a3a3a'],'Neon tetra':['#2fb7ff','#ff3b3b'],'Koi':['#ffffff','#ff5a1f'],'Molly':['#222222','#ffcc33'],'Pufferfish':['#d8c27a','#6b5b2e'],'Discus':['#2a7de1','#ff8f3a'],'Oscar':['#3b3b3b','#ff6a00'],'Platy':['#ff4f4f','#ffd27a']};
 $('breed').innerHTML=Object.keys(BREEDS).map(b=>`<option>${b}</option>`).join('');
-let fish=JSON.parse(S.bb_fish||'null')||[{breed:'Goldfish',name:'Bubbles'}],sel=0,food=[];
+let fish=JSON.parse(S.bb_fish||'null')||[{breed:'Goldfish',name:'Bubbles'}],sel=0,food=[],fed=+S.bb_fed||Date.now();const mood=()=>Date.now()-fed>144e5?' · hungry 🍤':'';
 const save=()=>{S.bb_fish=JSON.stringify(fish.map(f=>({breed:f.breed,name:f.name})))};
 fish.forEach(f=>Object.assign(f,{x:60+Math.random()*200,y:50+Math.random()*60,vx:(Math.random()<.5?-1:1)*.6,vy:0,t:Math.random()*6}));
-function ui(){const f=fish[sel];$('breed').value=f.breed;$('nm').value=f.name;$('name').textContent=fish.map(f=>f.name).join(' · ');$('mname').textContent=f.name+"'s Bowl"}
+function ui(){const f=fish[sel];$('breed').value=f.breed;$('nm').value=f.name;$('name').textContent=fish.map(f=>f.name).join(' · ');$('mname').textContent=f.name+"'s Bowl"+mood()}
 ui();
+setInterval(()=>{$('mname').textContent=fish[sel].name+"'s Bowl"+mood()},6e4);
 $('breed').onchange=()=>{fish[sel].breed=$('breed').value;save();ui()};
 $('nm').oninput=()=>{fish[sel].name=$('nm').value.trim()||'Fishy';save();$('name').textContent=fish.map(f=>f.name).join(' · ');$('mname').textContent=fish[sel].name+"'s Bowl"};
 $('add').onclick=()=>{if(fish.length>=6)return;const b=Object.keys(BREEDS)[Math.random()*12|0];fish.push({breed:b,name:'New fish',x:180,y:60,vx:.7,vy:0,t:0});sel=fish.length-1;save();ui();$('nm').focus();$('nm').select()};
 $('rm').onclick=()=>{if(fish.length<2)return;fish.splice(sel,1);sel=0;save();ui()};
-$('feed').onclick=()=>{for(let i=0;i<6;i++)food.push({x:40+Math.random()*(W-80),y:30,vy:.3+Math.random()*.3})};
+$('feed').onclick=()=>{for(let i=0;i<6;i++)food.push({x:40+Math.random()*(W-80),y:30,vy:.3+Math.random()*.3});fed=Date.now();S.bb_fed=fed;ui()};
 const n=$('notch');n.onclick=e=>{if(!n.classList.contains('open')){n.classList.add('open');window.bubblesDesktop?.setOpen(true)}};
 $('close').onclick=e=>{e.stopPropagation();n.classList.remove('open');window.bubblesDesktop?.setOpen(false)};
 n.onmouseenter=()=>window.bubblesDesktop?.setOpen(true);n.onmouseleave=()=>{if(!n.classList.contains('open'))window.bubblesDesktop?.setOpen(false)};
