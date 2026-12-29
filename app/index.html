@@ -24,6 +24,7 @@ kbd{border:1px solid #9aa4ad;border-radius:5px;padding:1px 7px;font:12px ui-mono
 #sug{position:fixed;left:24px;bottom:64px;width:min(320px,90vw);background:#fff;border:1px solid #c3ccd5;border-radius:14px;box-shadow:0 10px 30px #0002;padding:14px;z-index:25;display:none}
 #sug .pad{background:#fff7c2;border-radius:6px;padding:8px 10px;font-size:13px;margin:8px 0;display:none}#sug:hover .pad{display:block}
 #sug button{font:12px inherit;border-radius:16px;padding:5px 12px;cursor:pointer;border:1px solid var(--sea);background:#fff;color:var(--sea);margin-right:4px}#sug button.do{background:var(--sea);color:#fff}
+body{text-transform:lowercase}input,kbd,.m.u{text-transform:none}#set a{color:var(--sea)}
 [dir=rtl] #panel{right:auto;left:24px}[dir=rtl] #icon{right:auto;left:24px}
 </style></head><body>
 <h1 data-t="meet">Meet <em>Bubbles</em></h1>
@@ -49,6 +50,7 @@ kbd{border:1px solid #9aa4ad;border-radius:5px;padding:1px 7px;font:12px ui-mono
 <label><span data-t="pro">Morning suggestions</span><input type="checkbox" id="pr" checked></label>
 <label><span data-t="prefs">How I answer</span><span id="pf_show" class="d"></span></label>
 <button id="forget" style="font:12px inherit">Forget my answer style</button>
+<p style="font-size:12px;margin:10px 0 0"><a href="https://tally.so/r/laLrgo" target="_blank">send feedback</a> · <a href="https://tally.so/r/6DRN4A" target="_blank">join the waitlist</a> · <a href="https://tally.so/r/vX4Ypg" target="_blank">student? it's free</a></p>
 </div></div>
 <div id="ring"></div><div id="arrow">👉</div><canvas id="ink"></canvas><div id="cap"></div>
 <div id="sug"><b>☀️ <span data-t="sugt">A few things I can do for you</span></b><div id="sl"></div></div>
@@ -120,5 +122,7 @@ function suggestions(){const today=new Date().toDateString();if(!$('pr').checked
   const n=document.createElement('button');n.textContent='Nah';n.onclick=()=>{w.remove();done()};w.append(d,a,n);$('sl').append(w)});
  function done(){if(!$('sl').children.length){$('sug').style.display='none';S.bb_sd=today}}}
 setTimeout(suggestions,800);
+const FACES=['c:','c;','o:','c8','C:'];setInterval(()=>{document.querySelector('#icon .face').textContent=FACES[Math.random()*FACES.length|0]},4000);
+if(!S.bb_intro){S.bb_intro='1';setTimeout(()=>{if(!panel.classList.contains('on'))tog();ask('where is music?');setTimeout(()=>ask('draw a heart'),3500)},1200)}
 say('b','Hi, I\'m Bubbles c: Ask me where something is!');pills();
 </script></body></html>
