@@ -100,13 +100,14 @@ function brain(q){const l=q.toLowerCase();
  for(const k of['mail','notes','music','settings'])if(l.includes(k)||(k=='mail'&&/inbox|email/.test(l))){point($('c-'+k));lastTopic=k;return'Right here! I circled '+k+' for you. Tap its button to open it.'}
  if(/heart|draw/.test(l)){heart(innerWidth/2+scrollX,innerHeight/2+scrollY);lastTopic='draw';return'Drawing a heart for you. It stays put when you scroll.'}
  if(/clear|erase/.test(l)){clear();lastTopic='';return'All clean.'}
+ {const m=l.match(/timer (?:for )?(\d+) ?(sec|min)/);if(m){const ms=m[1]*(m[2]=='sec'?1e3:6e4);setTimeout(()=>{if(!panel.classList.contains('on'))tog();say('b','⏰ time\'s up! your '+m[1]+' '+m[2]+' timer is done.')},ms);lastTopic='time';return'okay, timer set for '+m[1]+' '+m[2]+'. i\'ll tell you when it\'s done.'}}
  if(/time|date/.test(l)){lastTopic='time';return'It is '+new Date().toLocaleString()+'.'}
  if(/joke|funny/.test(l)){lastTopic='joke';return jokes[Math.random()*jokes.length|0]}
  if(/hi|hello|hey|مرحبا|hola|salut/.test(l)){lastTopic='hi';return'Hiii c: Ask me where something is and I\'ll point at it.'}
  lastTopic='';return'I only know a few tricks so far. Try "where is mail?" or "draw a heart".'}
 const NEXT={mail:['Where are my notes?','Draw a heart'],notes:['Where is music?','What time is it?'],music:['Tell me a joke','Where is settings?'],settings:['Shorter answers','Clear'],draw:['Clear','Draw another heart'],joke:['Another joke','Draw a heart'],time:['Where is mail?','Tell me a joke'],hi:['Where is music?','Draw a heart'],pref:['Tell me a joke','Simpler words'],'':['Where is mail?','Draw a heart']};
 function pills(){$('pills').innerHTML='';if(!$('nx').checked)return;(NEXT[lastTopic]||NEXT['']).forEach((p,i)=>{const b=document.createElement('button');b.textContent=p;if(i==1)b.className='do';b.onclick=()=>ask(p);$('pills').append(b)})}
-function ask(v){say('u',v);setTimeout(()=>{const a=style(brain(v));let ex=null;if(lastTopic=='draw'){ex=document.createElement('button');ex.textContent='▶ replay drawing';const d=drawings[drawings.length-1];ex.onclick=()=>{d.oy>0&&scrollTo({top:d.oy-innerHeight/2,behavior:'smooth'});heart(d.ox,d.oy,false)}}say('b',a,ex);pills()},250)}
+function ask(v){say('u',v);if(/screen|look at|what do you see|what is this/i.test(v)&&window.bubblesDesktop?.look){say('b','looking… c:');window.bubblesDesktop.look(v).then(a=>{say('b',a);pills()});return}setTimeout(()=>{const a=style(brain(v));let ex=null;if(lastTopic=='draw'){ex=document.createElement('button');ex.textContent='▶ replay drawing';const d=drawings[drawings.length-1];ex.onclick=()=>{d.oy>0&&scrollTo({top:d.oy-innerHeight/2,behavior:'smooth'});heart(d.ox,d.oy,false)}}say('b',a,ex);pills()},250)}
 $('pf').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;$('q').value='';ask(v)};
 /* ---------- dictation ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
