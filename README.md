@@ -105,6 +105,14 @@ Your fish and their names are saved on your computer.
 
 ---
 
+## 💌 Say hi
+
+- [Join the waitlist](https://tally.so/r/6DRN4A)
+- [Send feedback](https://tally.so/r/laLrgo)
+- Student? [Bubbles is free for students](https://tally.so/r/vX4Ypg)
+
+---
+
 ## 🗑️ How to uninstall
 
 - **Mac:** Drag **Bubbles** from Applications to the Trash.
