@@ -2,6 +2,16 @@
 
 # 🫧 Bubbles
 
+**A little sea buddy for your computer.**
+
+It points at things, draws for you, and chats with you.
+
+[![Version](https://img.shields.io/badge/version-1.3.0-0e7c9a)](https://github.com/oobi865/bubbles/releases/tag/v1.3.0)
+[![Mac](https://img.shields.io/badge/macOS-supported-1d1a16)](https://github.com/oobi865/bubbles/releases/latest)
+[![Windows](https://img.shields.io/badge/Windows-supported-1d1a16)](https://github.com/oobi865/bubbles/releases/latest)
+
+### [⬇️ Download Bubbles 1.3.0](https://github.com/oobi865/bubbles/releases/latest)
+
 ## Quick install
 - **Mac and Linux:** `curl -fsSL https://raw.githubusercontent.com/oobi865/bubbles/main/install.sh | sh`
 - **Windows (PowerShell):** `irm https://raw.githubusercontent.com/oobi865/bubbles/main/install.ps1 | iex`
@@ -17,15 +27,6 @@ Bubbles isn't signed by Apple yet. Do one of these:
 
 ## Bubbles Code
 Bubbles Code is an AI coding helper for your terminal. Set `ANTHROPIC_API_KEY`, then run `bubbles-code`. Commands: /add, /files, /write, /run, /clear, /help, /exit.
-
-
-**A little sea buddy for your computer.**
-It points at things, draws for you, and chats with you.
-
-[![Version](https://img.shields.io/badge/version-1.3.0-0e7c9a)](https://github.com/oobi865/bubbles/releases/tag/v1.3.0)
-[![Mac](https://img.shields.io/badge/macOS-supported-1d1a16)](https://github.com/oobi865/bubbles/releases/latest)
-[![Windows](https://img.shields.io/badge/Windows-supported-1d1a16)](https://github.com/oobi865/bubbles/releases/latest)
-### [⬇️ Download Bubbles 1.3.0](https://github.com/oobi865/bubbles/releases/latest)
 
 </div>
 
